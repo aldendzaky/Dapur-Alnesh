@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Menu</title>
+  <link rel="stylesheet" href="styledetail.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <img src="images/Logo.png" alt="Logo">
+  </div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="menu.html">Semua Menu</a>
+    <a href="index.html">Tentang Kami</a>
+    <a href="index.html">Keunggulan</a>
+    <a href="index.html">Kontak</a>
+  </nav>
+  <div class="nav-icons">
+    <a href="cart.html">
+      <img src="images/keranjang.png" class="icon">
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="detail-hero">
+  <img id="gambar">
+</div>
+
+<!-- CONTENT -->
+<div class="detail-container">
+
+  <h2 id="namaMenu" class="detail-title"></h2>
+
+  <!-- DETAIL -->
+  <div class="detail-grid">
+    <div>
+      <p><b>Harga per pax</b></p>
+      <p><b>Minimum Pembelian</b></p>
+    </div>
+
+    <div class="right">
+      <p id="harga"></p>
+      <p id="minPax"></p>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="detail-list">
+    <p><b>Isi:</b></p>
+    <ul id="isiMenu"></ul>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-group">
+    <label>Jumlah pax</label>
+    <input type="number" placeholder="Masukkan jumlah">
+    <small class="warning">*Wajib diisi</small>
+  </div>
+
+  <div class="form-group">
+    <textarea placeholder="Catatan tambahan (opsional)"></textarea>
+  </div>
+
+  <button class="simpan-btn" onclick="tambahKeKeranjang()">
+  Simpan Pesanan
+  </button>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Dapur Alnesh</h3>
+      <p>Menyajikan hidangan lezat & higienis</p>
+      <p>untuk setiap acara.</p>
+    </div>
+
+    <div>
+      <h4>Info</h4>
+      <p>FAQ & Bantuan</p>
+    </div>
+
+    <div>
+      <h4>Pages</h4>
+      <p>Tentang Kami</p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>Sidoarjo Jawa Timur</p>
+      <p>cateringalnesh@gmail.com</p>
+      <p>+62 896-3373-4285</p>
+      <p>Semua Metode Pembayaran</p>
+    </div>
+  </div>
+
+  <p class="copy">©2026.Dapur Alnesh.All right reserved</p>
+</footer>
+
+<script>
+const dataMenu = {
+  paket1: {
+    nama: "Nasi Kotak - Paket 1",
+    harga: "Rp 25.000",
+    min: "10 pax",
+    gambar: "images/Paket 1.jpeg",
+    isi: ["Nasi Putih", "Ayam Serundeng", "Mie Goreng", "Sambal Goreng Kentang", "Sambal"]
+  },
+  paket2: {
+    nama: "Nasi Kotak - Paket 2",
+    harga: "Rp 22.000",
+    min: "10 pax",
+    gambar: "images/Paket 2.jpeg",
+    isi: ["Nasi Putih", "Ayam Bumbu Bali", "Telur Kecap", "Oseng-oseng Buncis", "Sambal"]
+  },
+    paket3: {
+    nama: "Nasi Kotak - Paket 3",
+    harga: "Rp 20.000",
+    min: "10 pax",
+    gambar: "images/Paket 3.jpeg",
+    isi: ["Nasi Putih", "Ayam Goreng", "Mie Goreng", "Sambal Goreng Kentang", "Sambal"]
+  },
+    paket4: {
+    nama: "Nasi Kotak - Paket 4",
+    harga: "Rp 18.000",
+    min: "10 pax",
+    gambar: "images/Paket 4.jpeg",
+    isi: ["Nasi Putih", "Ayam Chili Padi", "Telur Bumbu", "Capcay", "Sambal"]
+  },
+    paket5: {
+    nama: "Nasi Kotak - Paket 5",
+    harga: "Rp 20.000",
+    min: "10 pax",
+    gambar: "images/Paket 5.jpeg",
+    isi: ["Nasi Putih", "Ayam Goreng", "Telur", "Tempe Orek", "Oseng-oseng Buncis"]
+  },
+    paket6: {
+    nama: "Nasi Kotak - Paket 6",
+    harga: "Rp 15.000",
+    min: "10 pax",
+    gambar: "images/Paket 6.jpeg",
+    isi: ["Nasi Putih", "Ayam Krispy","Oseng-oseng Buncis dan Sosis"]
+  },
+    paket7: {
+    nama: "Nasi Kotak - Paket 7",
+    harga: "Rp 15.000",
+    min: "10 pax",
+    gambar: "images/Paket 7.jpeg",
+    isi: ["Nasi Putih", "Telur Ceplok", "Mie Goreng", "Tempe Orek"]
+  },
+    paket8: {
+    nama: "Nasi Kotak - Paket 8",
+    harga: "Rp 15.000",
+    min: "10 pax",
+    gambar: "images/Paket 7.jpeg",
+    isi: ["Nasi Putih", "Ayam Katsu Curry", "Sayur"]
+  },
+};
+
+const params = new URLSearchParams(window.location.search);
+const menu = params.get("menu");
+
+const selected = dataMenu[menu] || dataMenu["paket1"];
+
+document.getElementById("namaMenu").innerText = selected.nama;
+document.getElementById("harga").innerText = selected.harga;
+document.getElementById("minPax").innerText = selected.min;
+document.getElementById("gambar").src = selected.gambar;
+
+let list = "";
+selected.isi.forEach(item => {
+  list += `<li>${item}</li>`;
+});
+document.getElementById("isiMenu").innerHTML = list;
+
+function tambahKeKeranjang() {
+  let qtyInput = document.querySelector("input").value;
+
+  let produk = {
+    nama: selected.nama, // ✅ ambil dari data yang dipilih
+    harga: parseInt(selected.harga.replace(/\D/g, "")), // ambil angka
+    qty: parseInt(qtyInput) || 1,
+    gambar: selected.gambar
+  };
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  cart.push(produk);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  alert("Berhasil masuk ke keranjang!");
+}
+
+  // ambil data lama
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // tambah produk
+  cart.push(produk);
+
+  // simpan lagi
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  alert("Berhasil masuk ke keranjang!");
+</script>
+
+</body>
+</html>
